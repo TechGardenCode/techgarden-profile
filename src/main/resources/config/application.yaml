@@ -21,15 +21,12 @@ spring:
           keycloak:
             issuer-uri: https://sso.dev.techgarden.gg/realms/techgarden
         registration:
-          profile-service:
+          svc-profile:
             provider: keycloak
-            client-id: profile-service
-            authorization-grant-type: authorization_code
+            client-id: svc.profile
+            client-secret: ${CLIENT_SECRET}
+            authorization-grant-type: client_credentials
             redirect-uri: "{baseUrl}/api/login/oauth2/code/{registrationId}"
-            scope:
-              - openid
-              - profile
-              - email
       resourceserver:
         jwt:
           issuer-uri: https://sso.dev.techgarden.gg/realms/techgarden
