@@ -1,0 +1,40 @@
+server:
+  port: ${SERVER_PORT:8080}
+spring:
+  application:
+    name: techgarden-profile
+  datasource:
+    url: jdbc:postgresql://${PG_HOSTNAME}:${PG_PORT:5432}/${PG_DB:profile}
+    username: ${PG_USER}
+    password: ${PG_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+  jpa:
+    properties:
+      hibernate.jdbc.time_zone: UTC
+  security:
+    oauth2:
+      client:
+        provider:
+          keycloak:
+            issuer-uri: https://sso.dev.techgarden.gg/realms/techgarden
+        registration:
+          profile-service:
+            provider: keycloak
+            client-id: profile-service
+            authorization-grant-type: authorization_code
+            redirect-uri: "{baseUrl}/api/login/oauth2/code/{registrationId}"
+            scope:
+              - openid
+              - profile
+              - email
+      resourceserver:
+        jwt:
+          issuer-uri: https://sso.dev.techgarden.gg/realms/techgarden
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
