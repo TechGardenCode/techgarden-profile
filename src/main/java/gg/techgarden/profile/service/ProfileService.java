@@ -12,6 +12,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestClient;
 
+import java.util.Optional;
 import java.util.UUID;
 
 import static org.springframework.security.oauth2.client.web.client.RequestAttributeClientRegistrationIdResolver.clientRegistrationId;
@@ -35,5 +36,13 @@ public class ProfileService {
                 .retrieve()
                 .toBodilessEntity();
         return profile;
+    }
+
+    public Optional<Profile> getProfile(UUID sub) {
+        return profileRepository.findById(sub);
+    }
+
+    public Optional<Profile> getProfileByUsername(String username) {
+        return profileRepository.findByDisplayName((username));
     }
 }

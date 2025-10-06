@@ -11,6 +11,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.client.HttpClientErrorException;
 
+import java.util.Optional;
 import java.util.UUID;
 
 @RestController
@@ -36,5 +37,23 @@ public class ProfileController {
             throw new HttpClientErrorException(HttpStatus.BAD_REQUEST, "Path Sub and Profile Sub do not match");
         }
         return profileService.updateProfile(profile);
+    }
+
+    @GetMapping
+    public Profile getProfile(@RequestParam(required = false) UUID sub, @RequestParam(required = false) String username) {
+        if (sub == null && username == null) {
+            throw new HttpClientErrorException(HttpStatus.BAD_REQUEST);
+        }
+        Optional<Profile> profileOpt;
+        if (sub == null) {
+            profileOpt = profileService.getProfileByUsername(username);
+        } else {
+            profileOpt = profileService.getProfile(sub);
+        }
+        if (profileOpt.isEmpty()) {
+            throw new HttpClientErrorException(HttpStatus.NOT_FOUND);
+        } else {
+            return profileOpt.get();
+        }
     }
 }

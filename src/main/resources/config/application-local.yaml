@@ -15,3 +15,4 @@ logging:
   level:
     org.springframework.web: DEBUG
     org.springframework.security: DEBUG
+KEYCLOAK_ISSUER_URI: https://sso.dev.techgarden.gg/realms/techgarden
